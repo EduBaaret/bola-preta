@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnaval 2027 - Cordão do Bola Preta | Netos de Pai José</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #02183b;
+            --secondary-blue: #0044cc;
+            --gold-light: #ffe55c;
+            --gold-main: #d4af37;
+            --gold-dark: #aa7c11;
+            --text-light: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Tipografia 3D Dourada */
+        .gold-text-3d {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold-main), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                2px 2px 0px rgba(0,0,0,0.8),
+                4px 4px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Efeito Paralaxe */
+        .parallax {
+            background-image: linear-gradient(rgba(2, 24, 59, 0.8), rgba(2, 24, 59, 0.95)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(4rem, 8vw, 8rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            transform: translateZ(50px);
+        }
+
+        .hero-content h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            background: linear-gradient(45deg, var(--gold-main), var(--gold-light), var(--gold-main));
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 -3px 0 rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4), inset 0 -3px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* Grid e Cartões 3D */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-3d {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            cursor: default;
+        }
+
+        .card-3d h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-main);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            transform: translateZ(30px);
+        }
+
+        .card-3d p, .card-3d ul {
+            transform: translateZ(20px);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .card-3d ul {
+            list-style: none;
+        }
+
+        .card-3d ul li {
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Destaque PIX */
+        .pix-box {
+            background: linear-gradient(135deg, #1a1a1a, var(--primary-blue));
+            border: 2px solid var(--gold-main);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .pix-key {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 2px;
+            margin: 1rem 0;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: #010a1a;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid var(--gold-dark);
+        }
+
+        /* Animação Fade In */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .pix-key { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="parallax">
+        <div class="hero-content">
+            <h2>Grupo Netos de Pai José Apresenta</h2>
+            <h1 class="gold-text-3d">CARNAVAL<br>2027</h1>
+            <h3>Sábado de Carnaval • Cordão do Bola Preta</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Rua Lélio Gama, Próximo à Petrobrás</p>
+            <a href="#garantir" class="btn-gold">Garanta seu Ingresso</a>
+        </div>
+    </header>
+
+    <section id="atracoes" class="fade-in">
+        <h2 class="section-title gold-text-3d">Atrações Principais</h2>
+        <div class="grid-container">
+            <div class="card-3d">
+                <h3>Roda de Samba</h3>
+                <p><strong>Preto do Banjo</strong> & Grupo <br>"O Meu Nome é Samba"</p>
+                <p style="margin-top: 1rem; color: var(--gold-light);">+ Tininha do Quintal</p>
+                <p>Convidados Surpresa do Mundo do Samba!</p>
+            </div>
+            <div class="card-3d">
+                <h3>DJ GG</h3>
+                <p>Tocando o melhor do Swing e Charme para não deixar ninguém parado!</p>
+            </div>
+            <div class="card-3d">
+                <h3>Comando de Voz</h3>
+                <p>Locutor Oficial: <br><strong>João Carlos</strong> <br>"A Palavra Diz"</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servico" class="fade-in" style="background: rgba(0,0,0,0.3);">
+        <h2 class="section-title gold-text-3d">Serviço Tudo Incluído</h2>
+        <div class="grid-container">
+            <div class="card-3d">
+                <h3>Gastronomia</h3>
+                <ul>
+                    <li>Café da Manhã Completo</li>
+                    <li>Almoço com Churrasco & Guarnições</li>
+                    <li>Feijão Tropeiro</li>
+                    <li>Petiscos variados durante todo o evento</li>
+                </ul>
+            </div>
+            <div class="card-3d">
+                <h3>Bebidas Liberadas</h3>
+                <ul>
+                    <li>Cervejas (Brahma, Antarctica e mais)</li>
+                    <li>Água Mineral</li>
+                    <li>Refrigerantes Variados</li>
+                </ul>
+            </div>
+            <div class="card-3d">
+                <h3>Kit Exclusivo</h3>
+                <p style="margin-bottom: 10px; color: var(--gold-light);">Personalizado em Preto & Branco!</p>
+                <ul style="font-size: 0.95rem; text-align: left; columns: 2;">
+                    <li>Bolsa</li>
+                    <li>Camisa</li>
+                    <li>Bandana</li>
+                    <li>Toalha</li>
+                    <li>Leque (M)</li>
+                    <li>Chapéu (H)</li>
+                    <li>Caneca/Copo</li>
+                    <li>Talheres</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="garantir" class="fade-in">
+        <h2 class="section-title gold-text-3d">Vagas Limitadas!</h2>
+        <div class="pix-box card-3d">
+            <h3 style="font-size: 2.5rem; margin-bottom: 10px;">Valor: R$ 300,00 <span style="font-size: 1rem; color: #ccc;">por pessoa</span></h3>
+            <p>Em até 10X no cartão ou via PIX</p>
+            
+            <div style="margin-top: 2rem;">
+                <p style="color: var(--gold-light); text-transform: uppercase; font-weight: bold;">Chave PIX (Celular)</p>
+                <div class="pix-key">964012266</div>
+                <p style="text-transform: uppercase;">Titular: Alcides de Oliveira Rosa</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 class="gold-text-3d" style="font-size: 1.5rem; margin-bottom: 10px;">Promoter: Kátia Furacão</h2>
+        <p style="color: #888; font-size: 0.9rem; margin-bottom: 20px;">A Conversa é Essa! Desde 23.01.2000</p>
+        <p style="color: #555; font-size: 0.8rem;">&copy; 2027 Grupo Netos de Pai José. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Efeito 3D (Tilt) nos cartões usando JavaScript Puro
+        const cards = document.querySelectorAll('.card-3d');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Calcula a rotação (-15 a 15 graus)
+                const rotateX = ((y - centerY) / centerY) * -15;
+                const rotateY = ((x - centerX) / centerX) * 15;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                card.style.transition = `transform 0.5s ease-out`;
+            });
+
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = `none`;
+            });
+        });
+
+        // Efeito Fade-In ao rolar a página (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
